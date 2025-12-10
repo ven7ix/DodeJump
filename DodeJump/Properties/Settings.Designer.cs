@@ -46,5 +46,41 @@ namespace DodeJump.Properties {
                 this["PlayerTotalCoins"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int BGType {
+            get {
+                return ((int)(this["BGType"]));
+            }
+            set {
+                this["BGType"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool HaveNewBg {
+            get {
+                return ((bool)(this["HaveNewBg"]));
+            }
+            set {
+                this["HaveNewBg"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Buy new background for 20c")]
+        public string ButtonNewBGText {
+            get {
+                return ((string)(this["ButtonNewBGText"]));
+            }
+            set {
+                this["ButtonNewBGText"] = value;
+            }
+        }
     }
 }

@@ -10,7 +10,7 @@ namespace DodeJump
         public static List<IEntity> Entities { get; set; } = [];
         private Player Player { get; set; }
         private HashSet<Keys> PressedMovementKeys { get; set; } = [];
-        private Bitmap BgSprite { get; } = Resources.bg1;
+        private Bitmap BgSprite { get; set; } = Settings.Default.BGType == 1 ? Resources.bg : Resources.bg1;
 
         public Game()
         {
@@ -21,6 +21,8 @@ namespace DodeJump
         private void Game_Load(object sender, EventArgs e)
         {
             Tools.Initialize(1, Size);
+
+            ButtonNewBG.Text = Settings.Default.ButtonNewBGText;
 
             Player.TotalCollectedCoins = Settings.Default.PlayerTotalCoins;
             Player.TotalKills = Settings.Default.PlayerTotalKills;
@@ -189,6 +191,9 @@ namespace DodeJump
 
             ButtonStart.Enabled = false;
             ButtonStart.Hide();
+
+            ButtonNewBG.Enabled = false;
+            ButtonNewBG.Hide();
         }
 
         private void StopGame()
@@ -210,6 +215,38 @@ namespace DodeJump
 
             ButtonStart.Enabled = true;
             ButtonStart.Show();
+
+            ButtonNewBG.Enabled = true;
+            ButtonNewBG.Show();
+        }
+
+        private void ButtonNewBG_Click(object sender, EventArgs e)
+        {
+            if (!Settings.Default.HaveNewBg)
+            {
+                if (Settings.Default.PlayerTotalCoins < 20)
+                {
+                    return;
+                }
+            }
+
+            Settings.Default.HaveNewBg = true;
+            Settings.Default.ButtonNewBGText = "Change background";
+            ButtonNewBG.Text = Settings.Default.ButtonNewBGText;
+
+            if (Settings.Default.BGType == 0)
+            {
+                Settings.Default.BGType = 1;
+                BgSprite = Resources.bg;
+            }
+            else
+            {
+                Settings.Default.BGType = 0;
+                BgSprite = Resources.bg1;
+            }
+
+            ButtonNewBG.BackgroundImageLayout = ImageLayout.Stretch;
+            ButtonNewBG.Image = BgSprite;
         }
     }
 }

@@ -45,7 +45,7 @@ namespace DodeJump
                 return false;
             }
         }
-        public Vector2 JumpForce { get; private set; } = new Vector2(0, -5000f);
+        public Vector2 JumpForce { get; private set; } = new Vector2(0, -1500f);
         public Size ScreenSize { get; private set; } = screenSize;
         public int CollectedCoins { get; set; } = 0;
         public int Kills { get; set; } = 0;
@@ -189,12 +189,12 @@ namespace DodeJump
 
         public void Update(in List<IObject> objects, in List<IEntity> entities, Vector2 playerPosition)
         {
+            KillCheck();
             Jump();
 
             FixStuckPosition(objects);
 
-            ApplyGravitationalForce(-80);
-            ApplyFriction(0.95f, 0.2f);
+            ApplyGravitationalForce(-30);
             ApplyFriction(0.7f, 0.2f);
 
             if (Velocity == Vector2.Zero)
@@ -220,6 +220,14 @@ namespace DodeJump
                     ApplyForce(JumpForce);
                     break;
                 }
+            }
+        }
+
+        public void KillCheck()
+        {
+            if (Position.Y > 500)
+            {
+                CurrentHP = 0;
             }
         }
 

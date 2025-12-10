@@ -36,6 +36,7 @@ namespace DodeJump
             LabelTotalCoinsCollected = new Label();
             LabelTotalKilledEnemies = new Label();
             LabelEnemiesKilled = new Label();
+            ButtonNewBG = new Button();
             SuspendLayout();
             // 
             // GameTimer
@@ -54,12 +55,15 @@ namespace DodeJump
             // 
             // ButtonStart
             // 
-            ButtonStart.Location = new Point(38, 309);
+            ButtonStart.BackColor = Color.Black;
+            ButtonStart.BackgroundImageLayout = ImageLayout.Center;
+            ButtonStart.ForeColor = Color.Transparent;
+            ButtonStart.Image = Properties.Resources.start;
+            ButtonStart.Location = new Point(38, 306);
             ButtonStart.Name = "ButtonStart";
-            ButtonStart.Size = new Size(299, 89);
+            ButtonStart.Size = new Size(299, 146);
             ButtonStart.TabIndex = 2;
-            ButtonStart.Text = "Start";
-            ButtonStart.UseVisualStyleBackColor = true;
+            ButtonStart.UseVisualStyleBackColor = false;
             ButtonStart.Click += ButtonStart_Click;
             // 
             // LabelTotalCoinsCollected
@@ -89,11 +93,26 @@ namespace DodeJump
             LabelEnemiesKilled.TabIndex = 5;
             LabelEnemiesKilled.Text = "kills: 0";
             // 
+            // ButtonNewBG
+            // 
+            ButtonNewBG.BackgroundImage = Properties.Resources.bg;
+            ButtonNewBG.BackgroundImageLayout = ImageLayout.Stretch;
+            ButtonNewBG.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            ButtonNewBG.ForeColor = SystemColors.ControlLightLight;
+            ButtonNewBG.Location = new Point(82, 516);
+            ButtonNewBG.Name = "ButtonNewBG";
+            ButtonNewBG.Size = new Size(198, 81);
+            ButtonNewBG.TabIndex = 6;
+            ButtonNewBG.Text = "Buy new background for 20c";
+            ButtonNewBG.UseVisualStyleBackColor = true;
+            ButtonNewBG.Click += ButtonNewBG_Click;
+            // 
             // Game
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(384, 673);
+            Controls.Add(ButtonNewBG);
             Controls.Add(LabelEnemiesKilled);
             Controls.Add(LabelTotalKilledEnemies);
             Controls.Add(LabelTotalCoinsCollected);
@@ -117,5 +136,6 @@ namespace DodeJump
         private Label LabelTotalCoinsCollected;
         private Label LabelTotalKilledEnemies;
         private Label LabelEnemiesKilled;
+        private Button ButtonNewBG;
     }
 }

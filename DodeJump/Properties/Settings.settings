@@ -8,5 +8,14 @@
     <Setting Name="PlayerTotalCoins" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">0</Value>
     </Setting>
+    <Setting Name="BGType" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="HaveNewBg" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="ButtonNewBGText" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Buy new background for 20c</Value>
+    </Setting>
   </Settings>
 </SettingsFile>
