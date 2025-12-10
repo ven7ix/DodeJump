@@ -1,4 +1,4 @@
-using System.Diagnostics;
+using DodeJump.Properties;
 using System.Numerics;
 
 namespace DodeJump
@@ -10,6 +10,7 @@ namespace DodeJump
         public static List<IEntity> Entities { get; set; } = [];
         private Player Player { get; set; }
         private HashSet<Keys> PressedMovementKeys { get; set; } = [];
+        private Bitmap BgSprite { get; } = Resources.bg1;
 
         public Game()
         {
@@ -20,6 +21,12 @@ namespace DodeJump
         private void Game_Load(object sender, EventArgs e)
         {
             Tools.Initialize(1, Size);
+
+            Player.TotalCollectedCoins = Settings.Default.PlayerTotalCoins;
+            Player.TotalKills = Settings.Default.PlayerTotalKills;
+
+            LabelTotalCoinsCollected.Text = $"coins: {Player.TotalCollectedCoins}";
+            LabelTotalKilledEnemies.Text = $"kills: {Player.TotalKills}";
 
             LabelCoinsCollected.Hide();
             LabelEnemiesKilled.Hide();
@@ -70,6 +77,9 @@ namespace DodeJump
 
             graphics.Clear(Color.SkyBlue);
 
+            BgSprite.SetResolution(100, 100);
+            graphics.DrawImage(BgSprite, new Point(0, 0));
+
             foreach (IDrawable obj in Objects.Cast<IDrawable>())
             {
                 obj.Draw(graphics, Player.Position);
@@ -94,7 +104,7 @@ namespace DodeJump
             CheckMovenentKeys();
 
             Player.Update(Objects, Entities, Player.Position);
-            Player.UpdateScore(LabelCoinsCollected);
+            UpdateScore();
 
             foreach (IEntity entity in Entities)
             {
@@ -102,6 +112,12 @@ namespace DodeJump
             }
 
             Invalidate();
+        }
+
+        public void UpdateScore()
+        {
+            LabelCoinsCollected.Text = $"coins: {Player.CollectedCoins}";
+            LabelEnemiesKilled.Text = $"kills: {Player.Kills}";
         }
 
         private void GameMenu_KeyDown(object sender, KeyEventArgs e)
@@ -162,6 +178,9 @@ namespace DodeJump
             GenerateLevel();
             GameTimer.Start();
 
+            LabelCoinsCollected.Text = "coins: 0";
+            LabelEnemiesKilled.Text = "kills: 0";
+
             LabelCoinsCollected.Show();
             LabelEnemiesKilled.Show();
 
@@ -176,8 +195,15 @@ namespace DodeJump
         {
             GameTimer.Stop();
 
+            Settings.Default.PlayerTotalCoins = Player.TotalCollectedCoins;
+            Settings.Default.PlayerTotalKills = Player.TotalKills;
+            Settings.Default.Save();
+
             LabelCoinsCollected.Hide();
             LabelEnemiesKilled.Hide();
+
+            LabelTotalCoinsCollected.Text = $"coins: {Player.TotalCollectedCoins}";
+            LabelTotalKilledEnemies.Text = $"kills: {Player.TotalKills}";
 
             LabelTotalCoinsCollected.Show();
             LabelTotalKilledEnemies.Show();

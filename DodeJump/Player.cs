@@ -1,9 +1,11 @@
 ﻿using System.Numerics;
+using System.Resources;
 
 namespace DodeJump
 {
     internal class Player(Vector2 position, Size size, Vector2 maxVelocity, Size screenSize) : IEntity, IDrawable
     {
+        public Bitmap Sprite { get; set; } = Properties.Resources.player;
         public int MaximumHP { get; set; } = 1;
         public int CurrentHP { get; set; } = 1;
         public bool IsAlive => CurrentHP > 0;
@@ -46,6 +48,9 @@ namespace DodeJump
         public Vector2 JumpForce { get; private set; } = new Vector2(0, -5000f);
         public Size ScreenSize { get; private set; } = screenSize;
         public int CollectedCoins { get; set; } = 0;
+        public int Kills { get; set; } = 0;
+        public static int TotalCollectedCoins { get; set; } = 0;
+        public static int TotalKills { get; set; } = 0;
 
         private bool CheckCollisionObjects(in List<IObject> objects, Vector2 position)
         {
@@ -250,7 +255,7 @@ namespace DodeJump
                 return;
             }
 
-            graphics.FillRectangle(Brushes.Green, new RectangleF((PointF)playerPosition, Size));
+            graphics.DrawImage(Sprite, new RectangleF((PointF)playerPosition, Size));
         }
 
         public void Jump()
@@ -264,11 +269,6 @@ namespace DodeJump
         public void ResolveCollision(in IEntity collidedEntity)
         {
             throw new NotImplementedException();
-        }
-
-        public void UpdateScore(in Label labelCoinsCollected)
-        {
-            labelCoinsCollected.Text = CollectedCoins.ToString();
         }
     }
 }

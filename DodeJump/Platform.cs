@@ -4,6 +4,7 @@ namespace DodeJump
 {
     public class Platform(Vector2 position, Size size) : IObject, IDrawable
     {
+        public Bitmap Sprite { get; set; } = Properties.Resources.platform;
         public Vector2 Position { get; set; } = position;
         public Size Size { get; set; } = size;
 
@@ -16,7 +17,7 @@ namespace DodeJump
 
             var position = new PointF(Position.X, Tools.GetPositionRelativeToPlayer(playerPosition, Position).Y);
 
-            graphics.FillRectangle(Brushes.Black, new RectangleF(position, Size));
+            graphics.DrawImage(Sprite, new RectangleF(position, Size));
         }
     }
 }

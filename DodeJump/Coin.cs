@@ -4,6 +4,7 @@ namespace DodeJump
 {
     internal class Coin(Vector2 position, Size size) : IEntity, IDrawable
     {
+        public Bitmap Sprite { get; set; } = Properties.Resources.coin;
         public int MaximumHP { get; set; } = 1;
         public int CurrentHP { get; set; } = 1;
         public bool IsAlive => CurrentHP > 0;
@@ -21,6 +22,7 @@ namespace DodeJump
             {
                 CurrentHP = 0;
                 player.CollectedCoins++;
+                Player.TotalCollectedCoins++;
             }
         }
 
@@ -42,7 +44,7 @@ namespace DodeJump
 
             var position = new PointF(Position.X, Tools.GetPositionRelativeToPlayer(playerPosition, Position).Y);
 
-            graphics.FillRectangle(Brushes.Gold, new RectangleF(position, Size));
+            graphics.DrawImage(Sprite, new RectangleF(position, Size));
         }
     }
 }

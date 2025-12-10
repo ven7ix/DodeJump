@@ -4,6 +4,7 @@ namespace DodeJump
 {
     internal class Enemy(Vector2 position, Size size) : IEntity, IDrawable
     {
+        public Bitmap Sprite { get; set; } = Properties.Resources.enemy;
         public int MaximumHP { get; set; } = 1;
         public int CurrentHP { get; set; } = 1;
         public bool IsAlive => CurrentHP > 0;
@@ -24,6 +25,8 @@ namespace DodeJump
                 {
                     CurrentHP = 0;
                     player.ApplyForce(player.JumpForce);
+                    player.Kills++;
+                    Player.TotalKills++;
                     return;
                 }
             }
@@ -60,7 +63,7 @@ namespace DodeJump
 
             var position = new PointF(Position.X, Tools.GetPositionRelativeToPlayer(playerPosition, Position).Y);
 
-            graphics.FillRectangle(Brushes.Red, new RectangleF(position, Size));
+            graphics.DrawImage(Sprite, new RectangleF(position, Size));
         }
     }
 }
